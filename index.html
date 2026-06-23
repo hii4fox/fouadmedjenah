@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fox's Delivery | M'Sila, Algeria</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        darkBg: '#121212',
+                        cardBg: '#1E1E1E',
+                        foxOrange: '#FF6600',
+                        foxOrangeHover: '#E65C00',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                        arabic: ['Tajawal', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Google Fonts for Arabic Support -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* Custom 3D Depth & Glow Effects */
+        .card-3d {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            transform-style: preserve-3d;
+        }
+        .card-3d:hover {
+            transform: translateY(-8px) rotateX(2deg);
+            box-shadow: 0 20px 40px -10px rgba(255, 102, 0, 0.2);
+        }
+        
+        .btn-3d {
+            transition: all 0.2s ease;
+            box-shadow: 0 6px 0 #b34700;
+        }
+        .btn-3d:active {
+            transform: translateY(6px);
+            box-shadow: 0 0 0 #b34700;
+        }
+
+        [data-lang] { transition: opacity 0.2s ease; }
+    </style>
+</head>
+
+<body class="bg-darkBg text-white font-sans antialiased selection:bg-foxOrange selection:text-white">
+
+    <!-- Navigation / Language Toggle -->
+    <nav class="w-full p-6 flex justify-between items-center max-w-6xl mx-auto">
+        <div class="flex items-center gap-3">
+            <!-- UPDATED: Modern Stylized Fox Icon (SVG) -->
+            <div class="w-10 h-10 bg-foxOrange rounded-lg flex items-center justify-center shadow-lg shadow-foxOrange/30 overflow-hidden">
+                <svg viewBox="0 0 512 512" class="w-7 h-7 fill-white" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M256 48C141.1 48 48 141.1 48 256s93.1 208 208 208 208-93.1 208-208S370.9 48 256 48zm-64 288c-17.7 0-32-14.3-32-32s14.3-32 32-32 32 14.3 32 32-14.3 32-32 32zm128 0c-17.7 0-32-14.3-32-32s14.3-32 32-32 32 14.3 32 32-14.3 32-32 32zM256 352c-35.3 0-64-28.7-64-64h128c0 35.3-28.7 64-64 64z"/>
+                    <path d="M160 160l48 64-48 64V160zm192 0v128l-48-64 48-64z" opacity="0.6"/>
+                </svg>
+            </div>
+            <span class="text-xl font-bold tracking-tight">Fox's <span class="text-foxOrange">Delivery</span></span>
+        </div>
+        
+        <!-- Language Toggle Button -->
+        <button id="langToggle" class="px-4 py-2 border border-white/10 rounded-full text-sm hover:bg-white/5 transition-colors flex items-center gap-2">
+            <i class="fa-solid fa-language"></i>
+            <span id="langLabel">العربية</span>
+        </button>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="relative max-w-6xl mx-auto px-6 pt-10 pb-20 md:pt-20 md:pb-32 overflow-hidden">
+        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[600px] bg-foxOrange/10 blur-[120px] rounded-full pointer-events-none"></div>
+
+        <div class="relative z-10 text-center max-w-3xl mx-auto">
+            <div data-lang="en">
+                <h1 class="text-5xl md:text-7xl font-extrabold mb-6 leading-tight">
+                    Fast & Reliable   
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-foxOrange to-yellow-500">Delivery in M'Sila</span>
+                </h1>
+                <p class="text-lg md:text-xl text-gray-400 mb-10 max-w-xl mx-auto">
+                    From local shops to your doorstep. Experience the fastest delivery service in the heart of Algeria.
+                </p>
+                <a href="#contact" class="inline-block bg-foxOrange text-white font-bold px-8 py-4 rounded-xl text-lg btn-3d hover:bg-foxOrangeHover">
+                    Order Now <i class="fa-solid fa-arrow-right ml-2"></i>
+                </a>
+            </div>
+
+            <div data-lang="ar" class="hidden font-arabic">
+                <h1 class="text-5xl md:text-7xl font-extrabold mb-6 leading-tight">
+                    توصيل سريع وموثوق   
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-foxOrange to-yellow-500">في المسيلة</span>
+                </h1>
+                <p class="text-lg md:text-xl text-gray-400 mb-10 max-w-xl mx-auto">
+                    من المتاجر المحلية إلى باب منزلك. استمتع بأسرع خدمة توصيل في قلب الجزائر.
+                </p>
+                <a href="#contact" class="inline-block bg-foxOrange text-white font-bold px-8 py-4 rounded-xl text-lg btn-3d hover:bg-foxOrangeHover">
+                    اطلب الآن <i class="fa-solid fa-arrow-left mr-2"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICES SECTION -->
+    <section class="max-w-6xl mx-auto px-6 py-16">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="card-3d bg-cardBg border border-white/5 p-8 rounded-2xl">
+                <div class="w-14 h-14 bg-foxOrange/10 rounded-xl flex items-center justify-center mb-6 text-foxOrange text-2xl">
+                    <i class="fa-solid fa-bolt"></i>
+                </div>
+                <div data-lang="en">
+                    <h3 class="text-xl font-bold mb-3">Express Delivery</h3>
+                    <p class="text-gray-400 leading-relaxed">Lightning-fast delivery across M'Sila city with real-time tracking updates.</p>
+                </div>
+                <div data-lang="ar" class="hidden font-arabic">
+                    <h3 class="text-xl font-bold mb-3">توصيل سريع</h3>
+                    <p class="text-gray-400 leading-relaxed">توصيل فائق السرعة عبر مدينة المسيلة مع تحديثات التتبع المباشر.</p>
+                </div>
+            </div>
+
+            <div class="card-3d bg-cardBg border border-white/5 p-8 rounded-2xl">
+                <div class="w-14 h-14 bg-foxOrange/10 rounded-xl flex items-center justify-center mb-6 text-foxOrange text-2xl">
+                    <i class="fa-solid fa-store"></i>
+                </div>
+                <div data-lang="en">
+                    <h3 class="text-xl font-bold mb-3">Local Shop Pickup</h3>
+                    <p class="text-gray-400 leading-relaxed">We pick up your orders from local businesses and deliver them safely to you.</p>
+                </div>
+                <div data-lang="ar" class="hidden font-arabic">
+                    <h3 class="text-xl font-bold mb-3">استلام من المتاجر</h3>
+                    <p class="text-gray-400 leading-relaxed">نستلم طلباتك من المتاجر المحلية ونوصلها إليك بأمان.</p>
+                </div>
+            </div>
+
+            <div class="card-3d bg-cardBg border border-white/5 p-8 rounded-2xl">
+                <div class="w-14 h-14 bg-foxOrange/10 rounded-xl flex items-center justify-center mb-6 text-foxOrange text-2xl">
+                    <i class="fa-solid fa-shield-halved"></i>
+                </div>
+                <div data-lang="en">
+                    <h3 class="text-xl font-bold mb-3">Secure Handling</h3>
+                    <p class="text-gray-400 leading-relaxed">Your packages are handled with care and insured for your peace of mind.</p>
+                </div>
+                <div data-lang="ar" class="hidden font-arabic">
+                    <h3 class="text-xl font-bold mb-3">تعامل آمن</h3>
+                    <p class="text-gray-400 leading-relaxed">نتعامل مع طرودك بعناية فائقة ومؤمنة لراحة بالك.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section id="contact" class="max-w-6xl mx-auto px-6 py-20">
+        <div class="bg-cardBg border border-white/5 rounded-3xl p-8 md:p-12 relative overflow-hidden">
+            <div class="absolute -top-20 -right-20 w-64 h-64 bg-foxOrange/10 blur-[80px] rounded-full pointer-events-none"></div>
+
+            <div class="relative z-10 text-center mb-10">
+                <div data-lang="en">
+                    <h2 class="text-3xl md:text-4xl font-bold mb-4">Get in Touch</h2>
+                    <p class="text-gray-400">Ready to send a package? Reach out to us instantly.</p>
+                </div>
+                <div data-lang="ar" class="hidden font-arabic">
+                    <h2 class="text-3xl md:text-4xl font-bold mb-4">تواصل معنا</h2>
+                    <p class="text-gray-400">مستعد لإرسال طرد؟ تواصل معنا فوراً.</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- UPDATED: WhatsApp Link with New Number -->
+                <a href="https://wa.me/213558334908" target="_blank" class="card-3d group flex flex-col items-center gap-4 p-8 rounded-2xl bg-darkBg border border-white/5 hover:border-green-500/50 transition-all">
+                    <div class="w-16 h-16 rounded-full bg-green-500/10 flex items-center justify-center text-green-500 text-3xl group-hover:scale-110 transition-transform">
+                        <i class="fa-brands fa-whatsapp"></i>
+                    </div>
+                    <div class="text-center">
+                        <div class="font-bold text-lg" data-lang="en">WhatsApp</div>
+                        <div class="font-bold text-lg hidden font-arabic" data-lang="ar">واتساب</div>
+                        <!-- UPDATED: Displayed Phone Number -->
+                        <div class="text-sm text-gray-400 mt-1">+213 558 334 908</div>
+                    </div>
+                </a>
+
+                <a href="https://instagram.com/hii4fox" target="_blank" class="card-3d group flex flex-col items-center gap-4 p-8 rounded-2xl bg-darkBg border border-white/5 hover:border-pink-500/50 transition-all">
+                    <div class="w-16 h-16 rounded-full bg-pink-500/10 flex items-center justify-center text-pink-500 text-3xl group-hover:scale-110 transition-transform">
+                        <i class="fa-brands fa-instagram"></i>
+                    </div>
+                    <div class="text-center">
+                        <div class="font-bold text-lg" data-lang="en">Instagram</div>
+                        <div class="font-bold text-lg hidden font-arabic" data-lang="ar">انستغرام</div>
+                        <div class="text-sm text-gray-400 mt-1">@hii4fox</div>
+                    </div>
+                </a>
+
+                <a href="https://facebook.com/" target="_blank" class="card-3d group flex flex-col items-center gap-4 p-8 rounded-2xl bg-darkBg border border-white/5 hover:border-blue-500/50 transition-all">
+                    <div class="w-16 h-16 rounded-full bg-blue-500/10 flex items-center justify-center text-blue-500 text-3xl group-hover:scale-110 transition-transform">
+                        <i class="fa-brands fa-facebook-f"></i>
+                    </div>
+                    <div class="text-center">
+                        <div class="font-bold text-lg" data-lang="en">Facebook</div>
+                        <div class="font-bold text-lg hidden font-arabic" data-lang="ar">فيسبوك</div>
+                        <div class="text-sm text-gray-400 mt-1">Fouad Medjenah</div>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="border-t border-white/5 mt-10">
+        <div class="max-w-6xl mx-auto px-6 py-10 flex flex-col md:flex-row justify-between items-center gap-4 text-gray-500 text-sm">
+            <div class="flex items-center gap-2">
+                <i class="fa-solid fa-location-dot text-foxOrange"></i>
+                <span data-lang="en">M'Sila, Algeria</span>
+                <span data-lang="ar" class="hidden font-arabic">المسيلة، الجزائر</span>
+            </div>
+            <div>
+                &copy; 2024 Fox's Delivery. <span data-lang="en">All rights reserved.</span><span data-lang="ar" class="hidden font-arabic">جميع الحقوق محفوظة.</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT FOR LANGUAGE TOGGLE -->
+    <script>
+        const toggleBtn = document.getElementById('langToggle');
+        const langLabel = document.getElementById('langLabel');
+        const htmlTag = document.documentElement;
+        const enElements = document.querySelectorAll('[data-lang="en"]');
+        const arElements = document.querySelectorAll('[data-lang="ar"]');
+
+        let isArabic = false;
+
+        toggleBtn.addEventListener('click', () => {
+            isArabic = !isArabic;
+
+            if (isArabic) {
+                htmlTag.setAttribute('lang', 'ar');
+                htmlTag.setAttribute('dir', 'rtl');
+                document.body.style.fontFamily = "'Tajawal', sans-serif";
+                langLabel.textContent = 'English';
+                
+                enElements.forEach(el => el.classList.add('hidden'));
+                arElements.forEach(el => el.classList.remove('hidden'));
+            } else {
+                htmlTag.setAttribute('lang', 'en');
+                htmlTag.setAttribute('dir', 'ltr');
+                document.body.style.fontFamily = "'Inter', system-ui, sans-serif";
+                langLabel.textContent = 'العربية';
+                
+                enElements.forEach(el => el.classList.remove('hidden'));
+                arElements.forEach(el => el.classList.add('hidden'));
+            }
+        });
+    </script>
+</body>
+</html>
